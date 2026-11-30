@@ -48,7 +48,7 @@ class AuthorController extends Controller
     private function bookVisibility(Request $request): Closure
     {
         return function (BelongsToMany $query) use ($request): void {
-            if ($request->user()?->hasRole('member')) {
+            if ($request->user()?->hasRole('socio')) {
                 $query->hasAvailableCopy();
             }
         };

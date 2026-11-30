@@ -21,7 +21,7 @@ class MemberController extends Controller
     public function index(): AnonymousResourceCollection
     {
         $members = User::query()
-            ->role('member')
+            ->role('socio')
             ->withCount('loans')
             ->with('detail')
             ->orderBy('name')
@@ -74,10 +74,10 @@ class MemberController extends Controller
     {
         $user = $request->user();
         $isAdmin = $user?->hasRole('admin') ?? false;
-        $isMemberBookingForSelf = $user?->is($member) && $member->hasRole('member');
+        $isMemberBookingForSelf = $user?->is($member) && $member->hasRole('socio');
 
         abort_unless($isAdmin || $isMemberBookingForSelf, 403);
-        abort_unless($member->hasRole('member'), 404);
+        abort_unless($member->hasRole('socio'), 404);
 
         $rules = [
             'due_at' => ['required', 'date', 'after:now'],

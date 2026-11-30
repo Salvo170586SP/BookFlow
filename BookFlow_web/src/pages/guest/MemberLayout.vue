@@ -77,7 +77,7 @@ async function logout() {
                   Dona un libro
                 </RouterLink>
                 <RouterLink
-                  to=""
+                  to="/donations"
                   class="border border-[#242820]/30 px-4 py-2 text-sm font-bold bg-[#d45b3e]/5 transition-colors hover:border-[#d45b3e] hover:text-[#d45b3e]"
                 >
                   Fa una donazione
@@ -98,7 +98,7 @@ async function logout() {
     </header>
 
     <main class="z-10 pt-20">
-      <RouterView v-if="auth.hasRole('member')" />
+      <RouterView v-if="auth.hasRole('socio')" />
     </main>
   </div>
 </template>

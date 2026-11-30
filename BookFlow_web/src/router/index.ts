@@ -30,6 +30,7 @@ import LoansBooksView from '@/pages/guest/loansBooks/LoansBooksView.vue'
 import AddBookMemberView from '@/pages/guest/booksMember/AddBookMemberView.vue'
 import BooksCreatedMemberView from '@/pages/guest/booksMember/BooksCreatedMemberView.vue'
 import BooksCreatedDetailsView from '@/pages/guest/booksMember/BooksCreatedDetailsView.vue'
+import MemberDonationsView from '@/pages/guest/MemberDonationsView.vue'
   
 declare module 'vue-router' {
   interface RouteMeta {
@@ -54,7 +55,7 @@ const router = createRouter({
     {
       path: '/dashboard',
       component: MemberLayout,
-      meta: { requiresAuth: true, roles: ['member'] },
+      meta: { requiresAuth: true, roles: ['socio'] },
       children: [
         { path: '', name: 'dashboard', component: MemberDashboardView },
         { path: '/books', name: 'MemberBooks', component: BooksMemberView },
@@ -62,6 +63,7 @@ const router = createRouter({
         { path: '/books/:id/addLoan', name: 'MemberLoanBooks', component: BooksLoanMemberView },
         { path: '/loans-books', name: 'MemberLoansBooks', component: LoansBooksView },
         { path: '/add-books', name: 'MemberAddBooks', component: AddBookMemberView },
+        { path: '/donations', name: 'MemberDonations', component: MemberDonationsView },
         { path: '/books-created', name: 'MemberBooksCreated', component: BooksCreatedMemberView },
         { path: '/books-created/:id/details', name: 'MemberBooksCreatedDetails', component: BooksCreatedDetailsView },
       ],

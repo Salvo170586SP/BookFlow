@@ -25,7 +25,7 @@ class AuthController extends Controller
     public function register(AuthRegisterRequest $request): Response
     {
         $user = User::create($request->validated());
-        $user->assignRole('member');
+        $user->assignRole('socio');
 
         // Effettuiamo il login subito dopo la registrazione
         Auth::login($user);
