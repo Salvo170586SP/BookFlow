@@ -31,7 +31,7 @@ class BookController extends Controller
 
         $query = Book::query();
 
-        if ($request->user()?->hasRole('member')) {
+        if ($request->user()?->hasRole('socio')) {
             $query->hasAvailableCopy();
         }
 
@@ -65,7 +65,7 @@ class BookController extends Controller
     {
         $query = Book::query();
 
-        if ($request->user()?->hasRole('member')) {
+        if ($request->user()?->hasRole('socio')) {
             $query->hasAvailableCopy();
         }
 
@@ -78,7 +78,7 @@ class BookController extends Controller
         ]);
     }
 
-    public function show(Request $request, Book $book): BookResource
+    public function show(Book $book): BookResource
     {
         return new BookResource(
             $book->load([
@@ -175,7 +175,7 @@ class BookController extends Controller
         $newPublisherName = $data['new_publisher_name'] ?? null;
         unset($data['author_ids']);
         unset($data['new_author_name'], $data['new_publisher_name']);
-        $isMember = $request->user()?->hasRole('member') ?? false;
+        $isMember = $request->user()?->hasRole('socio') ?? false;
         $data['member_id'] = $isMember
             ? $request->user()->getKey()
             : null;

@@ -34,7 +34,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/books/{book}/copies', [CopyController::class, 'index']);
     Route::put('/books/{book}/copies/{copy}', [CopyController::class, 'update']);
     Route::delete('/books/{book}/copies/{copy}', [CopyController::class, 'destroy']);
-    // La richiesta deve essere autenticata; BookController verifica anche il ruolo admin.
     Route::post('/books/{book}/addCopy', [BookController::class, 'addCopy']);
     Route::delete('/books/{book}', [BookController::class, 'destroy']);
 

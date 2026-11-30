@@ -36,6 +36,12 @@ onMounted(async () => {
               <span class="size-2 bg-[#d45b3e]"></span>
               La tua biblioteca sociale
             </p>
+            <p
+              v-if="auth.user?.roles.length"
+              class="text-xs font-bold uppercase tracking-[0.12em] text-[#65675e]"
+            >
+              Bentornato {{ auth.user.roles.join(', ') }}
+            </p>
             <h1 class="max-w-2xl text-5xl font-black leading-[0.98] tracking-[-0.06em] sm:text-6xl">
               Ciao<span v-if="auth.user">, {{ auth.user.name }}</span
               ><span v-else>, socio</span>.
